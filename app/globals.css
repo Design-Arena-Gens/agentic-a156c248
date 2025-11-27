@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-surface: #121212;
+  --color-text-primary: #EDEDED;
+  --color-text-secondary: #888888;
+  --color-accent-glow: #00D1FF;
+  --color-accent-secondary: #FFFFFF;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  --container-max: 1280px;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--color-background);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.editorial-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.technical-accent {
+  font-family: var(--font-mono);
+}
+
+.container-page {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.glass-surface {
+  background: color-mix(in oklab, var(--color-surface) 85%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-text-secondary) 15%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.glow {
+  text-shadow: 0 0 12px color-mix(in oklab, var(--color-accent-glow) 70%, transparent);
+}
+
+.accent-gradient {
+  background: radial-gradient(1000px 500px at 10% 0%, color-mix(in oklab, var(--color-accent-glow) 35%, transparent), transparent 50%),
+              radial-gradient(800px 400px at 90% 0%, color-mix(in oklab, var(--color-accent-secondary) 10%, transparent), transparent 40%);
+}
